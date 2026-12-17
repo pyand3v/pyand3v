@@ -1,0 +1,27 @@
+name: Check links
+
+on:
+  pull_request:
+    paths: [README.md, .github/workflows/links.yml]
+  push:
+    branches: [main]
+    paths: [README.md, .github/workflows/links.yml]
+  schedule:
+    - cron: "0 9 * * 1" # Mondays 09:00 UTC: catch links that break later
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check README links and images
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # LinkedIn answers automated requests with 999; treat that as reachable.
+          args: --no-progress --max-retries 3 --accept '200..=299,999' README.md
+          fail: true
