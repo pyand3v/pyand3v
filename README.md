@@ -11,7 +11,6 @@
 <p align="center">
   <a href="https://pyan.dev">Portfolio</a> ·
   <a href="https://pyan.dev/blog">Blog</a> ·
-  <a href="https://cdn.pyan.dev/assets/cv/pyandev.pdf">Résumé</a> ·
   <a href="https://www.linkedin.com/in/pyandev/">LinkedIn</a>
 </p>
 
